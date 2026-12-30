@@ -38,7 +38,7 @@ Two historical checks for endpoint orders adding to 27 relied on files absent fr
 
 ## A first check
 
-Download the [versioned source archive](https://github.com/Myles-Li/mf01-five-products/releases/download/v1.3/mf01-five-products-v1.3.zip), extract it and run from the repository root with Python 3.11 or newer.
+Download the [versioned source archive](https://github.com/Myles-Math-Research/mf01-five-products/releases/download/v1.3/mf01-five-products-v1.3.zip), extract it and run from the repository root with Python 3.11 or newer.
 
 ```sh
 python -B verify.py
@@ -66,11 +66,11 @@ The existing proof [`MF01.strict_four`](lean/NLA/MF01/StrictFour.lean) forces an
 | $(12,14)$ | Derive a contradiction from the two common-root tests, or check the distinct-value elimination. |
 | $(13,13)$ | Treat the balanced sextic families with the endpoint gap as an independent parameter. |
 
-We welcome **small Lean proofs, independent mathematical audits and counterexamples**. [Choose a task](CONTRIBUTING.md) or [open an issue](https://github.com/Myles-Li/mf01-five-products/issues/new/choose). A proof of one reusable lemma is a useful contribution.
+We welcome **small Lean proofs, independent mathematical audits and counterexamples**. [Choose a task](CONTRIBUTING.md) or [open an issue](https://github.com/Myles-Math-Research/mf01-five-products/issues/new/choose). A proof of one reusable lemma is a useful contribution.
 
 ## Reading and citing
 
-- [English preprint](paper/main.pdf) and [LaTeX source](paper/main.tex). The [original preprint](https://github.com/Myles-Li/mf01-five-products/releases/tag/v1.0) remains available. Use v1.1 or later for the complete Hankel data.
+- [English preprint](paper/main.pdf) and [LaTeX source](paper/main.tex). The [original preprint](https://github.com/Myles-Math-Research/mf01-five-products/releases/tag/v1.0) remains available. Use v1.1 or later for the complete Hankel data.
 - [English proof guide](PROOF_GUIDE.md) and [Chinese mathematical supplement](supplement/STRICT168.md). The detailed case proofs are part of the upper claim. Earlier numerical bounds in the notes refer to intermediate stages.
 - [Lean package and archived checks](lean/README.md). No complete formalization or external peer review is claimed.
 - [Citation without a personal byline](CITATION.bib) and [version history](CHANGELOG.md).
@@ -80,6 +80,6 @@ OpenAI Codex assisted with mathematical investigation, proof drafts, verificatio
 ## License
 
 - Original programs, Lean sources, code examples and computational data (including [the Hankel certificates](supplement/cert_hankel27/)) use the [MIT License](LICENSE). Retain the copyright and permission notices when redistributing copies or substantial portions.
-- The original manuscript, its LaTeX text, figures and explanatory prose, including the Markdown documentation, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the work by title and version, link to [the source](https://github.com/Myles-Li/mf01-five-products/tree/v1.3) and the license, preserve existing credit and note changes.
+- The original manuscript, its LaTeX text, figures and explanatory prose, including the Markdown documentation, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the work by title and version, link to [the source](https://github.com/Myles-Math-Research/mf01-five-products/tree/v1.3) and the license, preserve existing credit and note changes.
 - The [template helpers](paper/STYLE-LICENSE) retain their MIT notice. The [official JMLR style](paper/BUILD.md#style-and-permissions) is obtained separately under its own terms.
 - Third-party material, quotations and external dependencies retain their original terms. The project licenses cover our original contributions only.
