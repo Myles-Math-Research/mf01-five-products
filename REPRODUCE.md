@@ -1,6 +1,6 @@
 # Reproducing the calculations
 
-Work from the root of a fresh [v1.3 checkout](https://github.com/Myles-Li/mf01-five-products/tree/v1.3). Keep Python and C++ assertions enabled. Avoid `-O`, `PYTHONOPTIMIZE` and `NDEBUG`. The reference environment uses Python 3.13.7 and python-flint 0.9.0 on Windows x64. The lightweight verifier requires Python 3.11 or later. The standard checks require no third-party packages. The appendix dependency file includes the algebra dependency. The full native checks were developed with MSVC.
+Work from the root of a fresh [v1.3 checkout](https://github.com/Myles-Math-Research/mf01-five-products/tree/v1.3). Keep Python and C++ assertions enabled. Avoid `-O`, `PYTHONOPTIMIZE` and `NDEBUG`. The reference environment uses Python 3.13.7 and python-flint 0.9.0 on Windows x64. The lightweight verifier requires Python 3.11 or later. The standard checks require no third-party packages. The appendix dependency file includes the algebra dependency. The full native checks were developed with MSVC.
 
 ## Check in stages
 

@@ -4,7 +4,7 @@
 
 [`strict176`](Joined.lean) rules out all seven exceptional parameters in the separated, unequal-value part of the $(11,16)$ branch over any field of characteristic 13. [`incompatible`](Finish.lean) also rules out every normalized candidate that satisfies the six scalar recovery equations. The two matrix obligations needed to obtain those equations remain open in Lean.
 
-This v1.2 proof supplement extends [MF-01 Five Products v1.1](https://github.com/Myles-Li/mf01-five-products/tree/v1.1), commit `d47b984923dd21b48ec1db316ca7de127bd8b0ed`. It preserves the scope of the [upstream problem](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/CATALOG.md). It makes no claim about runtime improvements for matrix optimizers.
+This v1.2 proof supplement extends [MF-01 Five Products v1.1](https://github.com/Myles-Math-Research/mf01-five-products/tree/v1.1), commit `d47b984923dd21b48ec1db316ca7de127bd8b0ed`. It preserves the scope of the [upstream problem](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/CATALOG.md). It makes no claim about runtime improvements for matrix optimizers.
 
 ## Scope of the result
 
@@ -22,7 +22,7 @@ Starting from $1,x$, allow arbitrary real linear combinations, reuse of previous
 
 ## Proof and boundary conditions
 
-**From real programs to a residue field.** The starting point is the v1.1 theorem [`MF01.strict_probe`](https://github.com/Myles-Li/mf01-five-products/blob/v1.1/lean/NLA/MF01/StrictProbe.lean), which strengthens the four thresholds in `MF01.strict_four`. It supplies a valuation ring and a residue field of characteristic 13 in the second alternative. No reduction map from all of $\mathbb R$ to a finite field is used. Residue endpoints can collide, and unequal real values may have equal residues. Those situations remain separate.
+**From real programs to a residue field.** The starting point is the v1.1 theorem [`MF01.strict_probe`](https://github.com/Myles-Math-Research/mf01-five-products/blob/v1.1/lean/NLA/MF01/StrictProbe.lean), which strengthens the four thresholds in `MF01.strict_four`. It supplies a valuation ring and a residue field of characteristic 13 in the second alternative. No reduction map from all of $\mathbb R$ to a finite field is used. Residue endpoints can collide, and unequal real values may have equal residues. Those situations remain separate.
 
 In the separated chart the core has separation $1$. The factors $X$ and $(X-1)^3$ divide $D+\theta X^3$. Their product divides it by coprimality. The quotient is a monic quintic with coefficients $A,B,C,D',E'$ after its leading term. [`separate`](Normalize.lean) obtains
 $$
@@ -40,7 +40,7 @@ $$
 J_7,\quad G_{14},\quad G_{15},\quad G_{13},\quad
 L_3-\tfrac12 B_7L_4,\quad E_7-B_7E_8.
 $$
-[`build.py`](build.py) converts the [v1.1 fixed-parameter data](https://github.com/Myles-Li/mf01-five-products/blob/v1.1/supplement/FIXED_T176.md) into direct identities in these six generators. In the original auxiliary variables it recovers the two omitted multipliers by polynomial division and then substitutes back into the original coordinates. The final identities involve no division by an auxiliary coordinate. The exponents below are attached to $T$, not $s=T-1$.
+[`build.py`](build.py) converts the [v1.1 fixed-parameter data](https://github.com/Myles-Math-Research/mf01-five-products/blob/v1.1/supplement/FIXED_T176.md) into direct identities in these six generators. In the original auxiliary variables it recovers the two omitted multipliers by polynomial division and then substitutes back into the original coordinates. The final identities involve no division by an auxiliary coordinate. The exponents below are attached to $T$, not $s=T-1$.
 
 | $T$ | $0$ | $2$ | $7$ | $8$ | $9$ | $10$ | $12$ |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -54,7 +54,7 @@ $$
 $$
 The coefficients $(3,6,10)$ and $(5,10,3)$ isolate $u^2$ and $v^2$ respectively in characteristic 13. Both must vanish, which is impossible.
 
-**Ordinary parameters.** The [v1.1 matrix computation](https://github.com/Myles-Li/mf01-five-products/blob/v1.1/supplement/agent_cross/q4/FULL176.md) stores polynomials in $s=T-1$ in `final.coeff`. The six relations in `Uni.Recovered` are $d_0(s)=0$ and $H_i(s)f_i=C_i(s)$ for $f=(z,c,d,e,g)$. Lean numbers the five $H_i$ from 0. The extra `H5` denotes the degree-107 exceptional factor, with multiplicities $17,17,2,3,13,33,22$ at the seven listed values of $T$ in order. [`denominators`](Denominators.lean) verifies the factorizations that justify cancellation.
+**Ordinary parameters.** The [v1.1 matrix computation](https://github.com/Myles-Math-Research/mf01-five-products/blob/v1.1/supplement/agent_cross/q4/FULL176.md) stores polynomials in $s=T-1$ in `final.coeff`. The six relations in `Uni.Recovered` are $d_0(s)=0$ and $H_i(s)f_i=C_i(s)$ for $f=(z,c,d,e,g)$. Lean numbers the five $H_i$ from 0. The extra `H5` denotes the degree-107 exceptional factor, with multiplicities $17,17,2,3,13,33,22$ at the seven listed values of $T$ in order. [`denominators`](Denominators.lean) verifies the factorizations that justify cancellation.
 
 The generator writes $d_0=H_5m$ with $\deg m=19052$ and obtains representatives for the five coordinates modulo $m$. [`General.last`](General.lean) derives the three quadratic rows directly from the full polynomial system. The [84 arithmetic checks](Data176.lean) verify the factorization, coordinate identities, intermediate reductions and the two final row combinations. These yield $gu^2=gv^2=0$ at every relevant root. There is no assumption that $m$ is square-free or that the determinant is invertible. The numerical degrees and the generator's gcd diagnostic describe the data. The Lean contradiction uses explicit identities.
 
@@ -123,6 +123,6 @@ This optional step copies the necessary v1.1 sources to `work/agent_cross/q4`, v
 
 ## Provenance and reuse
 
-The original mathematical argument and certificates are credited to [MF-01 Five Products v1.1](https://github.com/Myles-Li/mf01-five-products/tree/v1.1). This supplement adds new direct identities, the surviving-point check, formal reductions and terminal witnesses. OpenAI Codex assisted with the derivations, software, Lean proofs and writing. The checks are internal. There has been no external review of this supplement.
+The original mathematical argument and certificates are credited to [MF-01 Five Products v1.1](https://github.com/Myles-Math-Research/mf01-five-products/tree/v1.1). This supplement adds new direct identities, the surviving-point check, formal reductions and terminal witnesses. OpenAI Codex assisted with the derivations, software, Lean proofs and writing. The checks are internal. There has been no external review of this supplement.
 
 Original Lean and program sources, code snippets and certificate data use the [MIT license](LICENSE). Original explanatory text is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the work by title and version, preserve the prior credit, link to the source and license, and indicate changes. External packages and third-party materials retain their own terms.
