@@ -1,5 +1,7 @@
 # Endpoint contact with five nonscalar multiplications
 
+[简体中文](README.zh.md)
+
 [Read the preprint (PDF)](paper/main.pdf) · [Reproduce the calculations](REPRODUCE.md) · [Continue the Lean proof](CONTRIBUTING.md) · [Review the argument](PROOF_GUIDE.md)
 
 How flat can a polynomial be at both ends of an interval if we can afford only five products? For matrix polynomials, each product can mean a costly matrix multiplication.
